@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caja Rural</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background: #f8f9fa;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: #f8f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1001; /* más que el sidebar */
+    }
+
+    header img {
+      height: 40px;
+    }
+
+    header button {
+      background: #ffc107;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 18px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 60px; /* debajo del header */
+      left: 0;
+      width: 250px;
+      height: 100%;
+      background: #ffc107;
+      padding-top: 20px;
+      transition: transform 0.3s ease;
+      transform: translateX(-100%);
+      z-index: 1000;
+    }
+
+    .sidebar.active {
+      transform: translateX(0);
+    }
+
+    .sidebar button {
+      display: block;
+      width: 90%;
+      margin: 10px auto;
+      padding: 10px;
+      border: none;
+      background: #28a745;
+      color: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      text-align: left;
+    }
+
+    /* Contenido */
+    .content {
+      flex: 1;
+      padding: 80px 20px 20px 20px;
+    }
+
+    section {
+      display: none;
+      animation: fadeIn 0.5s;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* Botón de solicitud */
+    .btn-solicitar {
+      display: inline-block;
+      background: #28a745;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 15px;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+
+    .btn-solicitar:hover {
+      background: #218838;
+    }
+
+    /* Responsive */
+    @media (min-width: 768px) {
+      .sidebar {
+        transform: translateX(0);
+      }
+      .content {
+        margin-left: 250px;
+        padding: 80px 40px 20px 40px;
+      }
+      header button {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Logo Caja Rural">
+    <button id="toggleBtn">☰</button>
+  </header>
+
+  <div class="sidebar" id="sidebar">
+    <button onclick="mostrar('home')">Home</button>
+    <button onclick="mostrar('quienes')">Quiénes Somos</button>
+    <button onclick="mostrar('ahorro')">Tipos de Ahorro</button>
+    <button onclick="mostrar('solicitud')">Solicitud de Préstamo</button>
+  </div>
+
+  <div class="content">
+    <section id="home" class="active">
+      <h1>Bienvenido a la Caja Rural</h1>
+      <p>Ofrecemos servicios de ahorro y crédito para apoyar a nuestra comunidad rural. Nuestra misión es ayudarte a crecer financieramente con confianza y seguridad.</p>
+      <a href="#solicitud" class="btn-solicitar" onclick="mostrar('solicitud')">Solicitar Préstamo</a>
+    </section>
+
+    <section id="quienes">
+      <h1>Quiénes Somos</h1>
+      <p>Somos una caja rural dedicada a brindar apoyo financiero a nuestros socios y comunidades.</p>
+    </section>
+
+    <section id="ahorro">
+      <h1>Tipos de Ahorro</h1>
+      <p>Contamos con diferentes planes de ahorro ajustados a tus necesidades.</p>
+    </section>
+
+    <section id="solicitud">
+      <h1>Solicitud de Préstamo</h1>
+      <p>Aquí irá el formulario de solicitud.</p>
+    </section>
+  </div>
+
+  <script>
+    const toggleBtn = document.getElementById('toggleBtn');
+    const sidebar = document.getElementById('sidebar');
+
+    toggleBtn.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+    });
+
+    function mostrar(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      sidebar.classList.remove('active');
+    }
+  </script>
+</body>
+</html>
